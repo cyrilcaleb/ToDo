@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="todo.css">
+    <title>ToDo</title>
+</head>
+<body>
+    <div id="profileInput">
+        <label for="profileName">Full Name: </label><input type="text" autocomplete="off" id="profileName"><br>
+        <label for="profileOccupation">Occupation: </label><input type="text" id="profileOccupation"><br>
+        <button type="button" id="submitProfileInfo">SUBMIT</button>
+        <p id="profileInputError"></p>
+    </div>
+    <div id="afterProfileInput">
+        <div id="profileInfoDiv">
+            <img src="assets/IMG-20250603-WA0208.jpg" id="profileInfoPicture" alt="p"><br><br>
+            <strong>Name:  </strong><em id="profileInfoName"></em><br><br>
+            <strong>Occupation:  </strong><em id="profileInfoOccupation"></em><br><br>
+        </div>
+        <div id="status">
+            <div id="toDoProgressSection">
+                <label for="toDoProgress">ToDo Progress</label>
+                <div id="toDoProgress" class="pieChartProgress" title="ToDo Progress Section">0%</div>
+                <label for="toDoRange"> </label><input type="range" title="change ToDo progress" placeholder="10" id="toDoRange" max="100" min="0" value="0">
+            </div>    
+            <div id="toDoProgressSection">
+                <label for="consistencyProgress">Consistency Progress</label>
+                <div id="consistencyProgress" class="pieChartProgress" title="Consistency Progress Section">0%</div>
+                <label for="consistencyRange"> </label><input type="range" id="consistencyRange" title="change consistency progress" max="100" min="0" value="0">
+            </div><br><br><br>
+        </div>
+        <div id="createToDoDiv">
+
+            <label for="toDoTopicInp">input the ToDo Topic*:</label><br>
+            <input type="text" value="I want to" placeholder="I want to write a 400 words essay" id="toDoTopicInp" title="ToDo Topic"><br>
+
+            <label for="toDoDescriptionInp">input the ToDo Description:</label><br>
+            <textarea type="text" placeholder="I want to write a 400 words essay because it was an assignment given to me by my high school teacher" id="toDoDescriptionInp" title="ToDo Description"></textarea><br>
+
+            <fieldset id="timeRangeField">
+                <legend><input type="checkbox" checked id="timeRange" title="sets a count down"><label for="timeRange" title="sets a count down">Time Range</label></legend>
+                <div id="timeRangeDiv">
+                    <p>sets a count down for the period of time "you" will use to complete the "ToDo" created</p>
+                    <label for="inputStartTime">Start time:</label><br>
+                    <input type="time" id="inputStartTime"><br><br>
+                    <label for="inputStopTime">Stop time:</label><br>
+                    <input type="time" id="inputStopTime">
+                </div>
+            </fieldset><br> 
+
+            <fieldset id="importanceField">
+                <legend><input type="checkbox" checked id="importance" title="sets the number of points"><label for="importance" title="sets the number of points">Importance</label></legend>
+                <div id="importanceDiv">
+                    <p>sets importance of "ToDo" created which will determine the amount of points awarded to to the "ToDo" "default = important"<br><button type="button" id="readMoreBtn" onclick="readMore()">read more</button>
+                    <p id="more">"fairly important" = "0.5 points"<br>
+                    "important" = "1 point" <br>
+                    "very important = "1.5 points"</p> <button type="button" id="readLessBtn" onclick="readLess()">read less</button></p>
+                    <script>
+                        document.getElementById("more").style.display = "none"
+                        document.getElementById("readLessBtn").style.display  = "none"
+                        function readMore() {
+                            document.getElementById("more").style.display = "inline-block"
+                            document.getElementById("readMoreBtn").style.display  = "none"
+                            document.getElementById("readLessBtn").style.display  = "inline-block"
+                        }
+                        function readLess() {
+                            document.getElementById("more").style.display = "none"
+                            document.getElementById("readMoreBtn").style.display  = "inline-block"
+                            document.getElementById("readLessBtn").style.display  = "none"
+                        }
+                    </script>
+                    <input type="radio" name="importance" id="fairlyImportant" value="fairlyImportant"><label for="fairlyImportant">fairly important</label><br>
+                    <input type="radio" name="importance" checked id="Important" value="Important"><label for="Important">important</label><br>
+                    <input type="radio" name="importance" id="veryImportant" value="veryImportant"><label for="veryImportant">very important</label><br>
+                </div>
+            </fieldset><br>
+
+            <button type="button" id="createNewToDo">CREATE NEW TODO</button>
+            <p id="newToDoError"></p>
+
+        </div>
+        <div id="listOfToDo">
+
+            <div id="aToDo">
+                <b id="toDoTopic">the ToDo Topic will appear here</b><br>
+
+                <em id="toDoCreationDate">dd/mm/yyyy</em>
+
+                <div id="toDoCountDown"><b id="hour">0</b><b> : </b>
+                                        <b id="munites">0</b><b> : </b>
+                                        <b id="seconds">0</b><b> : </b>
+                                        <b id="milliSeconds">0</b>
+                                    </div>
+
+                <b id="toDoImportance">Important</b>
+            </div>
+        </div>
+    </div>
+<script src="todo.js"></script>
+</body>
+</html>

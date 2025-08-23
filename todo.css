@@ -1,0 +1,325 @@
+html{
+    animation: changeBgCl 20s linear 0s infinite alternate-reverse forwards
+}
+body{
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    width: auto;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 100;
+    color: #000000;
+    padding: 10px;
+}
+
+#profileInput{
+    text-align: center;
+    padding: 10px 20px 10px 20px;
+    line-height: 25px;
+    text-shadow: 10px #40a540 ;
+}
+#profileInput input{
+    border: #40a540 3px solid;
+    border-radius: 5px;
+    padding: 5px;
+    width: fit-content
+}
+#profileInput label{
+    border: none;
+    padding: 5px;
+}
+#profileInput button{
+    margin: 5px;
+    border: #000000 solid 1px;
+}
+#profileInput button:hover{
+    border: green solid 1px;
+    color: green;
+    background-color: #f5f5f5;
+}
+#profileInput button:active{
+    border: black solid 1px;
+    color: black;
+    background-color: #40a540;
+}
+#profileInputError, #newToDoError{
+    color: red;
+    font-style: oblique;
+    font-weight: 300;
+    font-size: 17px;
+}
+
+@keyframes changeBgCl {
+    0%{
+        background-color: #40a540;
+        color: #f5f5f5;
+    }
+    50%{
+        background-color: #2d492d;
+        color: #f5f5f5;
+    }
+}
+#profileInfoDiv{
+    max-width: fit-content;
+    height: auto;
+    color: #2d492d;
+    display: block;
+    position: sticky;
+    margin-left: auto;
+    border-radius: 4px;
+    background-color: white;
+    box-shadow: 2px 2px 10px #2d492d;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    animation: changeBgCl 10s linear 5s 20 alternate forwards;
+}
+#profileInfoPicture{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: #40a540 solid 3px;
+}
+#profileInfoName, #profileInfoOccupation{
+    background: none;
+    font-size: 18px;
+    border: none;
+    max-height: fit-content;
+    min-height: fit-content;
+    max-width: 200px;
+    text-transform: capitalize;
+}
+
+#toDoProgressSection{
+    max-width: 110px;
+    min-width: 100px;
+    height: fit-content;
+    text-align: center;
+    border: 5px double white;
+    display: inline-block;
+    position: sticky;
+    margin: 10px;
+}
+.pieChartProgress{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #40a540 0% 0%,
+        #f5f5f5 0% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.4);
+}
+
+fieldset{
+    border: #40a540 4px solid;
+}
+#readMoreBtn, #readLessBtn{
+    border: none;
+    text-decoration: underline;
+    color: blue;
+    cursor: pointer;
+    background-color: #f5f5f5;
+    padding: 0px;
+}
+
+.topic{
+    border-left: none;
+}
+button{
+    color: black;
+    background-color: #40a540;
+    border: #2d492d double 2px;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:active{
+    border: black solid 1px;
+    color: black;
+    background-color: #40a540;
+}
+button:hover{
+    border: green solid 2px;
+    color: green;
+    background-color: #f5f5f5;
+}
+
+fieldset legend{
+    border: #40a540 3px solid;
+    color: #f5f5f5;
+    background-color: #2d492d;
+    font-size: 26px;
+    padding: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+fieldset legend:hover{
+    background-color: #f5f5f5;
+    color: #2d492d;
+}
+fieldset legend label{
+    cursor: pointer;
+}
+fieldset legend input{
+    background-color: #40a540;
+    color: #f5f5f5;
+    size: 20px;
+    cursor: pointer;
+    padding: 40px;
+}
+
+fieldset{
+    font-size: 17px;
+}
+
+#inputStartTime, #inputStopTime{
+    width: auto;
+    border-radius: 8px;
+    display: inline-block;
+    font-size: 19px;
+    padding: 5px;
+    border: #40a540 double 4px;
+    background: white;
+    color: #2d492d;
+}
+#inputStartTime:hover, #inputStopTime:hover{
+    background-color: #f5f5f5;
+    border: #2d492d double 4px;
+}
+#inputStartTime:focus, #inputStopTime:focus{
+    border: #40a540 solid 2px;
+    padding: 5px;
+    margin: 3px;
+    background-color: #f5f5f5;
+    outline: solid;
+    outline-color: #2d492d;
+    outline-offset: 3px;
+    outline-width: 2px;
+    -moz-outline-radius: 8px;
+}
+label[for="inputStartTime"], label[for="inputStopTime"]{
+    text-decoration: dashed;
+    text-decoration-color: #40a540;
+    text-transform: capitalize;
+    color: #2d492d;
+    display: inline;
+    font-size: 20px;
+}
+
+
+label[for="toDoTopicInp"], label[for="toDoDescriptionInp"]{
+    text-decoration: dashed;
+    text-decoration-color: #40a540;
+    text-transform: uppercase;
+    color: #2d492d;
+    display: inline;
+    font-size: 20px;
+}
+#toDoTopicInp{
+    width: 70vw;
+    border-radius: 10px;
+    display: block;
+    font-size: 20px;
+    padding: 10px;
+    border: #40a540 double 5px;
+    background: white;
+    color: #2d492d;
+}
+#toDoTopicInp:hover{
+    background-color: #f5f5f5;
+    border: #2d492d double 5px;
+    animation: changeBgCl 3s linear 0s 1 alternate-reverse forwards
+}
+#toDoTopicInp:focus{
+    border: #40a540 solid 2px;
+    padding: 10px;
+    margin: 4px;
+    background-color: #f5f5f5;
+    outline: solid;
+    outline-color: #2d492d;
+    outline-offset: 3px;
+    outline-width: 3px;
+    -moz-outline-radius: 10px;
+}
+
+#toDoDescriptionInp{
+    width: 70vw;
+    line-height: normal;
+    border-radius: 10px;
+    display: block;
+    font-size: 20px;
+    padding: 10px;
+    border: #40a540 double 5px;
+    background: white;
+    color: #2d492d;
+}
+#toDoDescriptionInp:hover::placeholder{
+    color: #f5f5f5;
+}
+#toDoDescriptionInp:hover{
+    background-color: #f5f5f5;
+    border: #2d492d double 5px;
+    animation: changeBgCl 3s linear 0s 1 alternate-reverse forwards
+}
+#toDoDescriptionInp:focus{
+    border: #40a540 solid 2px;
+    padding: 10px;
+    margin: 4px;
+    background-color: #f5f5f5;
+    outline: solid;
+    outline-color: #2d492d;
+    outline-offset: 3px;
+    outline-width: 3px;
+    -moz-outline-radius: 10px;
+}
+
+
+#listOfToDo{
+    display: block;
+}
+#aToDo{
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: block;
+    padding: 10px;
+    width: 90%;
+    border-radius: 5px;
+    background: radial-gradient(#40a540, #2d492d);
+    color: #f5f5f5;
+    text-align: center;
+}
+#aToDo #toDoTopic{
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 25px;
+    
+}
+#toDoCreationDate{
+    margin-right: auto;
+    opacity: 90%;
+    font-weight: 200;
+    background-blend-mode:color;
+    display: inline-block;
+}
+#toDoCountDown{
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-weight: 200;
+    font-size: 25px;
+    display: inline-block;
+}
+#toDoImportance{
+    display: inline-block;
+    font-style: oblique;
+    margin-left: auto;
+}
